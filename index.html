@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Simulator</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f7f7f7; }
+    h1 { color: #2e86de; text-align: center; }
+    input, select, button { margin: 5px; padding: 8px; }
+    table { border-collapse: collapse; margin-top: 20px; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    #gantt { margin-top: 30px; padding: 10px; display: flex; }
+    .block { border: 1px solid black; margin-right: 5px; padding: 5px; background: #aee1f9; }
+  </style>
+</head>
+<body>
+
+<h1>CPU Scheduling Simulator</h1>
+
+<label>Process ID:</label>
+<input type="text" id="pid">
+<label>Arrival Time:</label>
+<input type="number" id="arrival">
+<label>Burst Time:</label>
+<input type="number" id="burst">
+
+<br>
+<label>Algorithm:</label>
+<select id="algo" onchange="toggleQuantum()">
+  <option value="FCFS">FCFS</option>
+  <option value="SJF">SJF</option>
+  <option value="RR">Round Robin</option>
+</select>
+
+<span id="quantumBox" style="display:none;">
+  <label>Time Quantum:</label>
+  <input type="number" id="quantum" min="1">
+</span>
+
+<br>
+<button onclick="addProcess()">Add Process</button>
+<button onclick="simulate()">Simulate</button>
+<button onclick="resetAll()">Reset</button>
+
+<table id="processTable">
+  <tr>
+    <th>PID</th><th>Arrival</th><th>Burst</th>
+  </tr>
+</table>
+
+<h2>Gantt Chart</h2>
+<div id="gantt"></div>
+
+<h3>Results</h3>
+<table id="resultTable">
+  <tr><th>PID</th><th>Waiting Time</th><th>Turnaround Time</th></tr>
+</table>
+
+<h3 id="avg"></h3>
+
+<script src="scheduler.js"></script>
+
+</body>
+</html>
